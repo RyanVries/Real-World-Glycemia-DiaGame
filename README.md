@@ -1,106 +1,104 @@
-# Real-World-Glycemia-DiaGame
+# Digital phenotyping reveals distinct between- and within-person associations with glycemic dynamics in type 2 diabetes
 
-> *Because figuring out what drives blood sugar in type 2 diabetes shouldn't require a PhD in suffering through poorly-documented codebases. (The PhD in Computational Biology, however, remains mandatory.)*
+Analysis code for the article:
 
----
+> de Vries, R., Reinders, E.F.H., Haak, H.R. & van Riel, N.A.W. Digital phenotyping reveals distinct between- and within-person associations with glycemic dynamics in type 2 diabetes. *npj Metabolic Health and Disease* **4**, 49 (2026). https://doi.org/10.1038/s44324-026-00141-1
 
-## 📄 Overview
+This repository contains the complete Julia code used to produce the results reported in the article. The study data are not included (see [Data availability](#data-availability)).
 
-This repository contains the analysis code accompanying the manuscript:
-
-> **[ComingSoonToAJournalNearYou]**
-> Ryan de Vries et al. — *[Please let our prayers for Nature be heard, hopefully sometime next week]*
-
-What does the code do? What methods are used? What does the repository structure look like? All of that is revealed in the manuscript — and we're not spoiling it here. Consider this the README equivalent of a "no spoilers" policy.
-
-What we *can* tell you is that it involves glycemia, type 2 diabetes, real-world data, and a concerning amount of coffee consumed during development.
+This work is part of the DiaGame project, funded by the Dutch Research Council (NWO) Data2Person programme (grant 628.011.027), and was carried out in collaboration with Máxima Medical Center.
 
 ---
 
-## 🚧 Status: Pre-Publication
+## Repository structure
 
-This repository is currently a placeholder ahead of formal publication. The manuscript is under review, the code is done, and the authors are busy refreshing their inboxes waiting for reviewer comments.
-
-**Full code will be made publicly available upon acceptance.**
-
----
-
-## 👀 Information for Peer Reviewers
-
-Hello, and thank you for your time. Peer review is the backbone of science, and we do not take your effort for granted.
-
-If you have arrived here from the manuscript, the full analysis code is available for review purposes as a `.zip` archive. Please find this attached to the submission in the journal's manuscript management system.
-
-The zip contains:
-- All scripts described in the Methods section
-- A `README.md` with setup and reproduction instructions
-- An `Project.toml` and `Manifest.toml` for dependency management
-
+```
+Real-World-Glycemia-DiaGame/
+├── main.jl          # Entry point: runs the full analysis pipeline
+├── DataLoader.jl    # Data import and preprocessing (called by main.jl)
+├── Project.toml     # Julia package environment
+├── Manifest.toml    # Exact dependency versions
+├── LICENSE
+└── README.md
+```
 
 ---
 
-## 🍽️ In Lieu of a Methods Section: A Recipe
+## Requirements
 
-*Since we're not giving anything away, here is the only methodology we're prepared to share publicly.*
-
-### Blood Sugar Roller Coaster Cookies
-*Yield: ~24 cookies | Prep time: 15 min | Spike time: ~30 min post-consumption*
-
-**Ingredients**
-- 200 g white flour *(high glycaemic index — for authenticity)*
-- 150 g white sugar *(see above)*
-- 125 g butter, softened *(the good kind)*
-- 1 egg
-- 1 tsp vanilla extract
-- ½ tsp baking soda
-- 1 pinch of salt *(a nod to the bitter reality of academic publishing timelines)*
-- A handful of chocolate chips *(optional, but strongly recommended — p < 0.001)*
-
-**Instructions**
-
-1. Preheat oven to 180°C. Cream butter and sugar until fluffy — much like massaging your data until the reviewers are satisfied.
-2. Beat in the egg and vanilla. Do not over-mix. Over-mixing leads to tough cookies and, by analogy, over-fitted models.
-3. Fold in flour, baking soda, and salt. Add chocolate chips. Resist eating the dough; this is a negative control.
-4. Drop spoonfuls onto a baking tray. Note the between-batch variability in cookie size. This is normal. This is life.
-5. Bake for 10–12 minutes until golden. Remove before they are *too* significant — a little uncertainty is healthy.
-6. Allow to cool. Consume. Observe your own postprandial glycaemic response. Consider wearing a CGM for full experimental rigour.
-
-**Notes:** Results may vary depending on oven calibration, butter fat content, and whether you ate lunch. Individual responses are expected. That's kind of the whole point of the paper.
+- **Julia 1.12.5** ([download](https://julialang.org/downloads/)). The pinned dependency versions in `Manifest.toml` were resolved with this version; other 1.12.x releases should work but have not been tested.
+- All package dependencies are specified in `Project.toml` and `Manifest.toml`.
 
 ---
 
-## 📬 Contact
+## Usage
 
-**Ryan de Vries** (Corresponding Author)
-Department of Biomedical Engineering, Eindhoven University of Technology (TU/e)
-📧 r.d.vries@tue.nl
+**1. Clone the repository and instantiate the environment**
 
-For questions about the manuscript, please use the journal's official channels during review. For questions about the code, feel free to open an issue once the repository goes public — or email Ryan, who promises to respond within a timeframe best described as "eventually".
+```bash
+git clone https://github.com/RyanVries/Real-World-Glycemia-DiaGame.git
+cd Real-World-Glycemia-DiaGame
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+```
+
+This installs all dependencies at the versions recorded in `Manifest.toml` and only needs to be done once.
+
+**2. Obtain the data**
+
+See [Data availability](#data-availability).
+
+**3. Set the data path**
+
+At the top of `DataLoader.jl`, point `DATA_PATH` to your local data directory:
+
+```julia
+DATA_PATH = "/path/to/your/data"
+```
+
+**4. Run the analysis**
+
+```bash
+julia --project=. main.jl
+```
+
+This executes the full pipeline and reproduces the results reported in the article.
 
 ---
 
-## 📝 Citation
+## Data availability
 
-If you use this code, please cite the associated manuscript:
+The participant data are not included in this repository. They are available upon request via the [Health-RI data catalog](https://catalogus.healthdata.nl/nl/datasets/948f97ef-a0ff-458f-a1bb-b65d3c8ab0fd), as described in the Data Availability Statement of the article.
+
+---
+
+## Citation
+
+If you use this code, please cite the article:
 
 ```bibtex
-@article{devries_xxxx,
-  author  = {de Vries, Ryan and [co-authors]},
-  title   = {[Full title]},
-  journal = {[Journal]},
-  year    = {[Year]},
-  doi     = {[DOI]}
+@article{devries2026digital,
+  author  = {de Vries, Ryan and Reinders, Edouard F. H. and Haak, Harm R. and van Riel, Natal A. W.},
+  title   = {Digital phenotyping reveals distinct between- and within-person associations with glycemic dynamics in type 2 diabetes},
+  journal = {npj Metabolic Health and Disease},
+  year    = {2026},
+  volume  = {4},
+  pages   = {49},
+  doi     = {10.1038/s44324-026-00141-1}
 }
 ```
 
-*(Citation details will be updated upon publication.)*
+---
+
+## License
+
+This code is released under the [MIT License](LICENSE).
 
 ---
 
-## ⚖️ License
+## Contact
 
-See `LICENSE` for terms of use. In summary: academic use is encouraged, selling this to a wellness app is not.
+**Ryan de Vries**
+Eindhoven University of Technology (TU/e)
+r.d.vries@tue.nl
 
----
-
-*Last updated: pre-publication. Next update: when the reviews come back and we have survived them.*
+Questions about the code are welcome by email or as a GitHub issue.
